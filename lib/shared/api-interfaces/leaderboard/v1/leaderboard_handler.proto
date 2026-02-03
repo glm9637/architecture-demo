@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package todo_handler.v1;
+
+
+service LeaderboardService {
+    rpc GetLeaderboard(GetLeaderboardRequest) returns (GetLeaderboardResponse);
+}
+
+message LeaderboardItem {
+    string user = 1;
+    int32 completed_items = 2;
+}
+
+
+message GetLeaderboardRequest {
+}
+
+message GetLeaderboardResponse {
+    repeated LeaderboardItem items = 1;
+}

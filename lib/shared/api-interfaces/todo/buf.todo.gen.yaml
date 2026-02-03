@@ -1,0 +1,8 @@
+version: v1
+plugins:
+  - plugin: es
+    out: lib/sdk/todo
+    opt: target=ts
+  - plugin: connect-es
+    out: lib/sdk/todo
+    opt: target=ts

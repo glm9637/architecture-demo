@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package todo_handler.v1;
+
+
+service ToDoService {
+    rpc GetToDos(GetToDosRequest) returns (GetToDosResponse);
+    rpc CreateToDo(CreateToDoRequest) returns (CreateToDoResponse);
+    rpc UpdateToDo(UpdateToDoRequest) returns (UpdateToDoResponse);
+    rpc DeleteToDo(DeleteToDoRequest) returns (DeleteToDoResponse);
+}
+
+message ToDoItem {
+    string id = 1;
+    string title = 2;
+    bool is_completed = 3;
+}
+
+
+message GetToDosRequest {
+}
+
+message GetToDosResponse {
+    repeated ToDoItem items = 1;
+}
+
+message CreateToDoRequest {
+    string title = 1;
+}
+
+message CreateToDoResponse {
+    ToDoItem item = 1;
+}
+
+message UpdateToDoRequest {
+    string id = 1;
+    optional string title = 2;
+    optional bool is_completed = 3;
+}
+
+message UpdateToDoResponse {
+    ToDoItem item = 1;
+}
+
+message DeleteToDoRequest {
+    string id = 1;
+}
+
+message DeleteToDoResponse {
+    bool success = 1;
+}
